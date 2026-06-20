@@ -33,6 +33,7 @@ Mainnet activation heights for this specification are:
 | Miner reward shield | `941848` |
 | Miner reward transfer execution shield | `942002` |
 | Token locks, delegated locks, certified control, staking, sales, AMM authorities, conditional obligations, and perp groups | `952317` |
+| Token-trade sunset gate | `954543` |
 
 Non-mainnet indexers may activate feature gates at height `0` by local configuration. Mainnet activation heights are part of consensus for production indexers.
 
@@ -200,6 +201,12 @@ Rules:
 ### token-trade
 
 `token-trade` creates direct TAP token to token trades.
+
+Mainnet status: `token-trade` is deprecated and no longer accepts new create, fill, or cancel actions from Bitcoin mainnet block `954543`. Indexers must preserve historical state before this height, but at and after the activation height they must reject `token-trade` state transitions.
+
+This sunset closes the legacy direct-trade path after a same-ticker accounting issue was found in its settlement logic. The issue was discovered early enough to complete the already planned removal of `token-trade` as an active settlement path. New protocol integrations should use `token-auth` based locks, delegated execution, obligations, AMM authorities, or marketplace-level settlement instead of `token-trade`.
+
+Historical behavior before the sunset gate:
 
 Create a trade:
 
